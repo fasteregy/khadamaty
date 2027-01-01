@@ -184,6 +184,7 @@ const num = (n) => Number(n||0).toLocaleString("en-US");
 const money = (n) => num(n) + " ج.م";
 const catOf = (s) => CATS.find(c=>c.slug===s) || {slug:"other",name:"خدمات أخرى",icon:"🧰"};
 const daysLabel = (d) => d===1 ? "التسليم في يوم" : d===2 ? "التسليم في يومين" : (d<=10 ? `التسليم في ${d} أيام` : `التسليم في ${d} يوم`);
+const daysShort = (d) => d===1 ? "يوم" : d===2 ? "يومين" : (d<=10 ? `${d} أيام` : `${d} يوم`);
 const waLink = (phone, text) => `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 
 async function api(path, opts={}, attempt=1) {
@@ -239,7 +240,7 @@ function card(s){
     <div class="thumb">${img}</div>
     <div class="body">
       <h3>${esc(s.title)}</h3>
-      <div class="meta"><span class="price">${money(s.price)}</span><span class="delivery">${esc(daysLabel(s.days))}</span></div>
+      <div class="meta"><span class="price">${money(s.price)}</span><span class="delivery">${esc(daysShort(s.days))}</span></div>
       <div class="seller">${av}<span>${esc(sellerName)}</span><span class="catlbl" style="margin-inline-start:auto">${esc(c.name)}</span></div>
     </div>
   </a>`;
