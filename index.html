@@ -512,9 +512,10 @@ function adminLogin(msg){
   </div></div>`;
   document.getElementById("lf").addEventListener("submit", (e)=>{
     e.preventDefault();
-    const v = document.getElementById("p").value;
+    const v = document.getElementById("p").value.trim();
+    if (!v) return;
     sessionStorage.setItem("adm", v);
-    location.hash = "#/admin";
+    adminDash(v);
   });
 }
 
