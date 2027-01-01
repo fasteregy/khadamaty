@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>خدماتي — خدمات من أصحابها مباشرة</title>
+<meta name="description" content="خدماتي: منصة خدمات مصرية بدون عمولة. اختار الخدمة، كلّم صاحبها على واتساب، واتفقوا مباشرة.">
+<meta property="og:title" content="خدماتي — خدمات من أصحابها مباشرة">
+<meta property="og:description" content="منصة خدمات مصرية بدون عمولة. اختار الخدمة وكلّم صاحبها على واتساب.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f766e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='white' font-family='Arial'>خ</text></svg>">
+<style>
+:root{
+  --ink:#0f172a; --muted:#64748b; --line:#e6e9ef; --bg:#f7f8fa; --card:#ffffff;
+  --brand:#0f766e; --brand-dark:#0b5a54; --brand-soft:#e6f4f2;
+  --wa:#25d366; --radius:16px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 16px}
+header.site{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:12px;height:62px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px}
+.logo .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#14b8a6);color:#fff;display:grid;place-items:center;font-size:17px;font-weight:800}
+.nav .spacer{flex:1}
+.nav a.navlink{color:var(--muted);font-weight:600;font-size:14px;padding:8px 10px;border-radius:10px}
+.nav a.navlink:hover{background:var(--brand-soft);color:var(--brand-dark)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-family:inherit;font-weight:700;border-radius:12px;padding:12px 18px;font-size:15px;transition:.15s}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(15,118,110,.22)}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-wa{background:var(--wa);color:#06331a;box-shadow:0 6px 16px rgba(37,211,102,.28)}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-sm{padding:9px 14px;font-size:13.5px;border-radius:10px}
+.btn:disabled{opacity:.6;cursor:default}
+.hero{background:linear-gradient(160deg,#0f766e 0%,#0b5a54 55%,#083f3b 100%);color:#fff;padding:44px 0 40px}
+.hero h1{font-size:30px;line-height:1.35;margin:0 0 10px;font-weight:800}
+.hero p{margin:0 0 22px;color:#cdeae6;font-size:15.5px;max-width:640px}
+.searchbar{display:flex;gap:8px;background:#fff;padding:8px;border-radius:14px;box-shadow:var(--shadow);max-width:620px}
+.searchbar input{flex:1;border:0;outline:0;font-family:inherit;font-size:15px;padding:10px 12px;background:transparent;color:var(--ink);min-width:0}
+.searchbar button{border:0;background:var(--brand);color:#fff;font-family:inherit;font-weight:700;border-radius:10px;padding:10px 20px;cursor:pointer;font-size:15px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;font-size:13.5px;color:#d7efec}
+.hero-facts span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);padding:6px 12px;border-radius:999px}
+section.block{padding:34px 0}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.sec-head h2{font-size:20px;margin:0;font-weight:800}
+.sec-head a{font-size:13.5px;color:var(--brand);font-weight:700}
+.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;transition:.15s}
+.cat:hover{border-color:#c7dedb;box-shadow:var(--shadow)}
+.cat .ic{font-size:18px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.18s}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(15,23,42,.10)}
+.card .thumb{aspect-ratio:16/10;background:linear-gradient(135deg,#e2f1ef,#f1f5f9);position:relative;overflow:hidden}
+.card .thumb img{width:100%;height:100%;object-fit:cover}
+.card .thumb .ph{width:100%;height:100%;display:grid;place-items:center;font-size:34px;opacity:.55}
+.card .body{padding:13px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:15px;line-height:1.55;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:44px}
+.card .meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.price{font-weight:800;color:var(--brand-dark);font-size:15px}
+.delivery{font-size:12px;color:var(--muted);background:#f1f5f9;padding:3px 8px;border-radius:8px}
+.seller{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:9px}
+.avatar{width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand-dark);display:grid;place-items:center;font-size:12px;font-weight:800;overflow:hidden;flex:0 0 auto}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar.lg{width:64px;height:64px;font-size:24px}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:var(--radius);padding:38px 18px;text-align:center;color:var(--muted)}
+.crumbs{font-size:13px;color:var(--muted);padding:14px 0}
+.crumbs a{color:var(--brand);font-weight:600}
+.svc{display:grid;grid-template-columns:1fr;gap:20px;padding-bottom:40px}
+.svc .heroimg{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#fff;aspect-ratio:16/10}
+.svc .heroimg img{width:100%;height:100%;object-fit:cover}
+.svc h1{font-size:22px;margin:6px 0 10px;line-height:1.5;font-weight:800}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.panel h4{margin:0 0 10px;font-size:14px;color:var(--muted);font-weight:700}
+.desc{white-space:pre-wrap;font-size:15.5px;line-height:1.9;color:#1e293b}
+.pricebox{display:flex;flex-direction:column;gap:12px}
+.pricebox .big{font-size:26px;font-weight:800;color:var(--brand-dark)}
+.pricebox .row{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.notice{background:#fff8e6;border:1px solid #fde68a;color:#7c5a10;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.7}
+.bad{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+.good{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:12px;padding:14px;font-size:14.5px;margin-bottom:14px}
+form .field{margin-bottom:14px}
+label{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px}
+label .hint{font-weight:400;color:var(--muted);font-size:12px}
+input[type=text],input[type=tel],input[type=number],input[type=password],textarea,select{width:100%;font-family:inherit;font-size:15px;padding:12px 13px;border:1px solid #d7dde6;border-radius:12px;background:#fff;color:var(--ink);outline:0}
+input:focus,textarea:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+textarea{min-height:130px;resize:vertical;line-height:1.8}
+.row2{display:grid;grid-template-columns:1fr;gap:14px}
+.imgpick{border:1.5px dashed #cbd5e1;border-radius:12px;padding:16px;text-align:center;color:var(--muted);font-size:13.5px;cursor:pointer;background:#fbfcfd;display:block}
+.imgpick img{margin:10px auto 0;max-height:150px;border-radius:10px}
+.formnote{font-size:12.5px;color:var(--muted);margin-top:8px}
+footer.site{border-top:1px solid var(--line);background:#fff;padding:28px 0;margin-top:20px;color:var(--muted);font-size:13px}
+footer.site .fgrid{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}
+footer.site a{color:var(--brand);font-weight:600}
+.adminrow{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;margin-bottom:10px}
+.adminrow .t{font-weight:700}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand-dark)}
+.tag.pending{background:#fff7ed;color:#9a3412}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions form{display:inline}
+.skel{height:200px;border-radius:var(--radius);background:linear-gradient(90deg,#eef1f5,#f7f8fa,#eef1f5);background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@media(min-width:640px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .cats{grid-template-columns:repeat(4,1fr)}
+  .row2{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:38px}
+  .svc{grid-template-columns:1.6fr 1fr;align-items:start}
+  .svc .side{position:sticky;top:78px}
+}
+@media(min-width:960px){ .grid{grid-template-columns:repeat(3,1fr)} .hero{padding:56px 0 52px} .hero h1{font-size:44px} }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#/"><span class="mark">خ</span><span>خدماتي</span></a>
+    <div class="spacer"></div>
+    <a class="navlink" href="#/">الرئيسية</a>
+    <a class="navlink" href="#/search">الخدمات</a>
+    <a class="btn btn-primary btn-sm" href="#/join">ابقى بائع</a>
+  </div>
+</header>
+<main id="app"></main>
+<footer class="site">
+  <div class="wrap fgrid">
+    <div>
+      <div style="font-weight:800;color:var(--ink);margin-bottom:6px">خدماتي</div>
+      <div>خدمات من أصحابها مباشرة — بدون عمولة وبدون وسيط.</div>
+    </div>
+    <div style="display:flex;gap:18px;flex-wrap:wrap">
+      <a href="#/">الرئيسية</a>
+      <a href="#/search">كل الخدمات</a>
+      <a href="#/join">ابقى بائع</a>
+      <a href="#/how">إزاي بتشتغل؟</a>
+      <a href="#/admin">لوحة الإدارة</a>
+    </div>
+  </div>
+</footer>
+<script>
+/* ------------------------------- config ------------------------------- */
+const SB_URL = "https://hjtxnbgwhtenpdmxuriu.supabase.co";
+const SB_KEY = "sb_publishable_ht1cW23WLsvEfbgVU0lqmg_05SaZUy2";
+const CATS = [
+  { slug:"upload", name:"رفع المنتجات", icon:"📦" },
+  { slug:"images", name:"تصميم وتحسين صور", icon:"🖼️" },
+  { slug:"stores", name:"إنشاء متاجر", icon:"🏪" },
+  { slug:"content", name:"كتابة ومحتوى", icon:"✍️" },
+  { slug:"marketing", name:"تسويق وسوشيال ميديا", icon:"📣" },
+  { slug:"dev", name:"برمجة وتطبيقات", icon:"💻" },
+  { slug:"video", name:"مونتاج وفيديو", icon:"🎬" },
+  { slug:"other", name:"خدمات أخرى", icon:"🧰" },
+];
+
+/* ------------------------------- helpers ------------------------------ */
+const app = document.getElementById("app");
+const esc = (s) => String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const num = (n) => Number(n||0).toLocaleString("en-US");
+const money = (n) => num(n) + " ج.م";
+const catOf = (s) => CATS.find(c=>c.slug===s) || {slug:"other",name:"خدمات أخرى",icon:"🧰"};
+const daysLabel = (d) => d===1 ? "التسليم في يوم" : d===2 ? "التسليم في يومين" : (d<=10 ? `التسليم في ${d} أيام` : `التسليم في ${d} يوم`);
+const waLink = (phone, text) => `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+
+async function api(path, opts={}) {
+  const res = await fetch(SB_URL + "/rest/v1/" + path, {
+    ...opts,
+    headers: {
+      "apikey": SB_KEY,
+      "Authorization": "Bearer " + SB_KEY,
+      "Content-Type": "application/json",
+      ...(opts.headers||{}),
+    },
+  });
+  const text = await res.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch(e) { data = text; }
+  if (!res.ok) {
+    const msg = (data && (data.message || data.error_description || data.hint)) || ("خطأ " + res.status);
+    throw new Error(msg);
+  }
+  return data;
+}
+const rpc = (fn, body) => api("rpc/" + fn, { method:"POST", body: JSON.stringify(body) });
+
+function cleanPhone(input){
+  let d = String(input||"").replace(/[^\d+]/g,"").replace(/^\+/,"");
+  if (d.startsWith("00")) d = d.slice(2);
+  if (d.startsWith("20")) {}
+  else if (d.startsWith("0")) d = "20" + d.slice(1);
+  else if (/^1[0125]\d{8}$/.test(d)) d = "20" + d;
+  return /^20(10|11|12|15)\d{8}$/.test(d) ? d : null;
+}
+
+function setTitle(t){ document.title = t ? t + " | خدماتي" : "خدماتي — خدمات من أصحابها مباشرة"; }
+
+function card(s){
+  const c = catOf(s.cat);
+  const sellerName = (s.sellers && s.sellers.name) || "";
+  const photo = s.sellers && s.sellers.photo;
+  const img = s.image ? `<img src="${esc(s.image)}" alt="${esc(s.title)}" loading="lazy">` : `<div class="ph">${c.icon}</div>`;
+  const initial = (sellerName||"؟").trim().charAt(0);
+  const av = photo ? `<span class="avatar"><img src="${esc(photo)}" alt=""></span>` : `<span class="avatar">${esc(initial)}</span>`;
+  return `<a class="card" href="#/s/${s.id}">
+    <div class="thumb">${img}</div>
+    <div class="body">
+      <h3>${esc(s.title)}</h3>
+      <div class="meta"><span class="price">${money(s.price)}</span><span class="delivery">${esc(daysLabel(s.days))}</span></div>
+      <div class="seller">${av}<span>${esc(sellerName)}</span><span style="margin-inline-start:auto">${c.icon} ${esc(c.name)}</span></div>
+    </div>
+  </a>`;
+}
+const cardsHTML = (list) => list.length
+  ? `<div class="grid">${list.map(card).join("")}</div>`
+  : `<div class="empty">مفيش خدمات هنا لسه.<br><br><a class="btn btn-primary btn-sm" href="#/join">انشر خدمتك الأولى</a></div>`;
+
+/* -------------------------------- pages ------------------------------- */
+async function homePage(){
+  setTitle("");
+  app.innerHTML = `<div class="hero"><div class="wrap">
+      <h1>اطلب اللي محتاجه من صاحب الخدمة مباشرة</h1>
+      <p>خدماتي منصة مفتوحة لأصحاب الخدمات في مصر. تختار الخدمة، تشوف السعر والمدة، وتكمّل مع صاحبها على واتساب. مفيش عمولة ومفيش فلوس بتعدي على الموقع.</p>
+      <form class="searchbar" id="searchForm"><input type="text" name="q" placeholder="بتدور على إيه؟ رفع منتجات، تصميم صور، متجر…" aria-label="بحث"><button type="submit">ابحث</button></form>
+      <div class="hero-facts"><span>✅ التسجيل مجاني</span><span>💬 الاتفاق على واتساب</span><span>🚫 بدون عمولة</span></div>
+    </div></div>
+    <section class="block"><div class="wrap">
+      <div class="sec-head"><h2>الأقسام</h2><a href="#/search">كل الخدمات</a></div>
+      <div class="cats">${CATS.map(c=>`<a class="cat" href="#/c/${c.slug}"><span class="ic">${c.icon}</span><span>${esc(c.name)}</span></a>`).join("")}</div>
+    </div></section>
+    <section class="block" style="padding-top:0"><div class="wrap">
+      <div class="sec-head"><h2>أحدث الخدمات</h2><a href="#/search">شوف الكل</a></div>
+      <div id="latest"><div class="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
+    </div></section>`;
+  document.getElementById("searchForm").addEventListener("submit", (e)=>{
+    e.preventDefault();
+    const q = e.target.q.value.trim();
+    location.hash = "#/search" + (q ? "?q=" + encodeURIComponent(q) : "");
+  });
+  try {
+    const list = await api("services?select=*,sellers(name,photo)&status=eq.approved&order=approved_at.desc&limit=6");
+    document.getElementById("latest").innerHTML = cardsHTML(list);
+  } catch(e){
+    document.getElementById("latest").innerHTML = `<div class="bad">مش قادر أحمّل الخدمات دلوقتي. جرّب تحديث الصفحة.</div>`;
+  }
+}
+
+async function searchPage(params){
+  const q = (params.get("q")||"").trim();
+  const cat = (params.get("cat")||"").trim();
+  const head = q ? `نتايج البحث عن «${esc(q)}»` : cat ? catOf(cat).name : "كل الخدمات";
+  setTitle(head);
+  app.innerHTML = `<div class="wrap" style="padding-top:22px">
+      <form class="searchbar" id="sf" style="box-shadow:none;border:1px solid var(--line)">
+        <input type="text" name="q" value="${esc(q)}" placeholder="ابحث في الخدمات…" aria-label="بحث"><button type="submit">ابحث</button>
+      </form>
+    </div>
+    <section class="block"><div class="wrap">
+      <div class="sec-head"><h2>${head}</h2><span id="cnt" style="font-size:13px;color:var(--muted)"></span></div>
+      <div class="cats" style="margin-bottom:20px">${CATS.map(c=>`<a class="cat" style="${c.slug===cat?'border-color:var(--brand);background:var(--brand-soft)':''}" href="#/c/${c.slug}"><span class="ic">${c.icon}</span><span>${esc(c.name)}</span></a>`).join("")}</div>
+      <div id="res"><div class="grid"><div class="skel"></div><div class="skel"></div></div></div>
+    </div></section>`;
+  document.getElementById("sf").addEventListener("submit",(e)=>{
+    e.preventDefault();
+    const v = e.target.q.value.trim();
+    location.hash = "#/search" + (v ? "?q=" + encodeURIComponent(v) : "");
+  });
+  let path = "services?select=*,sellers(name,photo)&status=eq.approved&order=approved_at.desc&limit=60";
+  if (cat) path += "&cat=eq." + encodeURIComponent(cat);
+  if (q) {
+    const safe = q.replace(/[*,()]/g," ").trim();
+    path += "&or=(title.ilike.*" + encodeURIComponent(safe) + "*,description.ilike.*" + encodeURIComponent(safe) + "*)";
+  }
+  try {
+    const list = await api(path);
+    document.getElementById("cnt").textContent = num(list.length) + " خدمة";
+    document.getElementById("res").innerHTML = cardsHTML(list);
+  } catch(e){
+    document.getElementById("res").innerHTML = `<div class="bad">مش قادر أحمّل الخدمات دلوقتي.</div>`;
+  }
+}
+
+async function servicePage(id){
+  app.innerHTML = `<div class="wrap" style="padding:30px 16px"><div class="skel" style="height:280px"></div></div>`;
+  let s;
+  try {
+    const rows = await api("services?select=*,sellers(name,bio,whatsapp,photo,id)&id=eq." + encodeURIComponent(id) + "&status=eq.approved");
+    s = rows && rows[0];
+  } catch(e){ s = null; }
+  if (!s){ setTitle("مش موجودة"); app.innerHTML = notFoundHTML(); return; }
+  setTitle(s.title);
+  const c = catOf(s.cat);
+  const seller = s.sellers || {};
+  const msg = `السلام عليكم، شفت خدمتك «${s.title}» على خدماتي وعايز أطلبها.`;
+  const img = s.image ? `<img src="${esc(s.image)}" alt="${esc(s.title)}">` : `<div class="ph" style="height:100%;display:grid;place-items:center;font-size:56px">${c.icon}</div>`;
+  const initial = (seller.name||"؟").trim().charAt(0);
+  const av = seller.photo ? `<span class="avatar lg"><img src="${esc(seller.photo)}" alt=""></span>` : `<span class="avatar lg">${esc(initial)}</span>`;
+  app.innerHTML = `<div class="wrap">
+    <div class="crumbs"><a href="#/">الرئيسية</a> ← <a href="#/c/${c.slug}">${esc(c.name)}</a> ← ${esc(s.title)}</div>
+    <div class="svc">
+      <div>
+        <div class="heroimg">${img}</div>
+        <h1>${esc(s.title)}</h1>
+        <div class="panel" style="margin-top:6px"><h4>تفاصيل الخدمة</h4><div class="desc">${esc(s.description)}</div></div>
+      </div>
+      <div class="side">
+        <div class="panel pricebox">
+          <div class="big">${money(s.price)}</div>
+          <div class="row"><span>مدة التسليم</span><b>${esc(daysLabel(s.days))}</b></div>
+          <div class="row"><span>القسم</span><b>${c.icon} ${esc(c.name)}</b></div>
+          <a class="btn btn-wa" href="${waLink(seller.whatsapp, msg)}" target="_blank" rel="noopener">💬 اطلب على واتساب</a>
+          <div class="notice">الطلب والدفع بينك وبين صاحب الخدمة على واتساب. الموقع مش بياخد عمولة ومش بيتدخل في الفلوس.</div>
+        </div>
+        <div class="panel" style="margin-top:14px"><h4>صاحب الخدمة</h4>
+          <div style="display:flex;align-items:center;gap:12px">${av}
+            <div><div style="font-weight:800">${esc(seller.name)}</div>
+            <a href="#/u/${seller.id}" style="font-size:13px;color:var(--brand);font-weight:700">شوف كل خدماته ←</a></div>
+          </div>
+        </div>
+      </div>
+    </div></div>`;
+}
+
+async function sellerPage(id){
+  app.innerHTML = `<div class="wrap" style="padding:30px 16px"><div class="skel" style="height:180px"></div></div>`;
+  let seller, list;
+  try {
+    list = await api("services?select=*,sellers(name,photo)&seller_id=eq." + encodeURIComponent(id) + "&status=eq.approved&order=approved_at.desc");
+    seller = list && list[0] && list[0].sellers;
+    if (seller) {
+      const info = await api("sellers?select=name,bio,whatsapp,photo,id&id=eq." + encodeURIComponent(id));
+      seller = info[0] || seller;
+    }
+  } catch(e){ seller = null; }
+  if (!seller || !list.length){ setTitle("مش موجودة"); app.innerHTML = notFoundHTML(); return; }
+  setTitle(seller.name);
+  const initial = (seller.name||"؟").trim().charAt(0);
+  const av = seller.photo ? `<span class="avatar lg"><img src="${esc(seller.photo)}" alt=""></span>` : `<span class="avatar lg">${esc(initial)}</span>`;
+  const msg = `السلام عليكم، وصلت لصفحتك على خدماتي وعايز أستفسر عن خدماتك.`;
+  app.innerHTML = `<div class="wrap" style="padding-top:22px">
+      <div class="panel" style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">
+        ${av}
+        <div style="flex:1;min-width:220px"><h1 style="margin:0 0 6px;font-size:22px">${esc(seller.name)}</h1>
+          <div class="desc" style="font-size:14.5px">${esc(seller.bio)}</div></div>
+        <a class="btn btn-wa btn-sm" href="${waLink(seller.whatsapp, msg)}" target="_blank" rel="noopener">💬 كلّمه على واتساب</a>
+      </div>
+    </div>
+    <section class="block"><div class="wrap">
+      <div class="sec-head"><h2>خدمات ${esc(seller.name)}</h2><span style="font-size:13px;color:var(--muted)">${num(list.length)} خدمة</span></div>
+      ${cardsHTML(list)}
+    </div></section>`;
+}
+
+function joinPage(){
+  setTitle("ابقى بائع");
+  app.innerHTML = `<div class="wrap" style="padding:22px 0 10px;max-width:760px">
+    <h1 style="font-size:24px;margin:0 0 8px">ابقى بائع على خدماتي</h1>
+    <p style="color:var(--muted);margin:0 0 18px;font-size:14.5px">التسجيل مجاني ومفيش عمولة. سجّل بياناتك، انشر خدمتك، ولما توافق الإدارة تظهر في الموقع والعملاء يكلّموك على واتساب.</p>
+    <div id="err" class="bad" style="display:none"></div>
+    <form id="f" class="panel" novalidate>
+      <h4 style="color:var(--ink);font-size:16px">بياناتك</h4>
+      <div class="row2">
+        <div class="field"><label for="name">الاسم أو اسم النشاط</label><input id="name" type="text" placeholder="مثال: علاء فتحي" maxlength="60"></div>
+        <div class="field"><label for="whatsapp">رقم واتساب <span class="hint">(العميل هيكلمك عليه)</span></label><input id="whatsapp" type="tel" placeholder="01xxxxxxxxx" dir="ltr"></div>
+      </div>
+      <div class="field"><label for="bio">نبذة عنك <span class="hint">(10–400 حرف)</span></label><textarea id="bio" maxlength="400" placeholder="بتشتغل في إيه وخبرتك قد إيه"></textarea></div>
+      <div class="field"><label>صورتك <span class="hint">(اختياري)</span></label>
+        <label class="imgpick" for="photo"><span id="photoTxt">اضغط لاختيار صورة</span><img id="photoPrev" style="display:none" alt=""></label>
+        <input id="photo" type="file" accept="image/*" style="display:none">
+      </div>
+      <h4 style="color:var(--ink);font-size:16px;margin-top:24px">خدمتك</h4>
+      <div class="field"><label for="title">عنوان الخدمة <span class="hint">(10–90 حرف)</span></label><input id="title" type="text" maxlength="90" placeholder="مثال: رفع 50 منتج على متجرك بالصور والأوصاف"></div>
+      <div class="field"><label for="description">وصف الخدمة <span class="hint">(30–2000 حرف)</span></label><textarea id="description" maxlength="2000" placeholder="اكتب بالتفصيل هتعمل إيه، وإيه اللي هيوصلك"></textarea></div>
+      <div class="row2">
+        <div class="field"><label for="price">السعر بالجنيه</label><input id="price" type="number" min="50" max="100000" step="10" placeholder="500" dir="ltr"></div>
+        <div class="field"><label for="days">مدة التسليم بالأيام</label><input id="days" type="number" min="1" max="30" placeholder="2" dir="ltr"></div>
+      </div>
+      <div class="field"><label for="cat">القسم</label><select id="cat">${CATS.map(c=>`<option value="${c.slug}">${esc(c.name)}</option>`).join("")}</select></div>
+      <div class="field"><label>صورة الخدمة <span class="hint">(اختياري — بتفرق كتير)</span></label>
+        <label class="imgpick" for="image"><span id="imageTxt">اضغط لاختيار صورة</span><img id="imagePrev" style="display:none" alt=""></label>
+        <input id="image" type="file" accept="image/*" style="display:none">
+      </div>
+      <button class="btn btn-primary" type="submit" style="width:100%">انشر الخدمة</button>
+      <div class="formnote">بالنشر أنت موافق إن الخدمة تتراجع من الإدارة قبل ما تظهر، وإن التعامل مع العميل بيتم على واتساب.</div>
+    </form>
+  </div>`;
+
+  const picked = { photo:null, image:null };
+  function resize(file, max, cb){
+    const img = new Image(), fr = new FileReader();
+    fr.onload = () => { img.onload = () => {
+      const s = Math.min(1, max / Math.max(img.width, img.height));
+      const cv = document.createElement("canvas");
+      cv.width = Math.round(img.width*s); cv.height = Math.round(img.height*s);
+      cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+      cb(cv.toDataURL("image/jpeg", 0.82));
+    }; img.src = fr.result; };
+    fr.readAsDataURL(file);
+  }
+  ["photo","image"].forEach(k=>{
+    const inp = document.getElementById(k), prev = document.getElementById(k+"Prev"), txt = document.getElementById(k+"Txt");
+    inp.addEventListener("change", ()=>{
+      if (!inp.files[0]) return;
+      resize(inp.files[0], k==="photo" ? 420 : 1000, (url)=>{
+        picked[k] = url; prev.src = url; prev.style.display = "block";
+        txt.textContent = "تم اختيار الصورة — اضغط للتغيير";
+      });
+    });
+  });
+
+  document.getElementById("f").addEventListener("submit", async (e)=>{
+    e.preventDefault();
+    const err = document.getElementById("err");
+    err.style.display = "none";
+    const btn = e.target.querySelector("button[type=submit]");
+    const payload = {
+      name: document.getElementById("name").value.trim(),
+      whatsapp: cleanPhone(document.getElementById("whatsapp").value) || document.getElementById("whatsapp").value.trim(),
+      bio: document.getElementById("bio").value.trim(),
+      title: document.getElementById("title").value.trim(),
+      description: document.getElementById("description").value.trim(),
+      price: document.getElementById("price").value.trim(),
+      days: document.getElementById("days").value.trim(),
+      cat: document.getElementById("cat").value,
+      photo: picked.photo, image: picked.image,
+    };
+    if (payload.name.length < 3){ return showErr("اكتب اسم صحيح (3 حروف على الأقل)."); }
+    if (!cleanPhone(payload.whatsapp)){ return showErr("رقم الواتساب مش صحيح. اكتبه بالشكل 01xxxxxxxxx."); }
+    if (payload.bio.length < 10){ return showErr("النبذة لازم تكون 10 حروف على الأقل."); }
+    if (payload.title.length < 10){ return showErr("عنوان الخدمة لازم يكون 10 حروف على الأقل."); }
+    if (payload.description.length < 30){ return showErr("وصف الخدمة لازم يكون 30 حرف على الأقل."); }
+    const price = parseInt(payload.price,10), days = parseInt(payload.days,10);
+    if (!(price >= 50)){ return showErr("السعر لازم يكون 50 جنيه على الأقل."); }
+    if (!(days >= 1)){ return showErr("مدة التسليم لازم تكون يوم على الأقل."); }
+    btn.disabled = true; btn.textContent = "جاري النشر…";
+    try {
+      await rpc("publish_service", { p: { ...payload, whatsapp: cleanPhone(payload.whatsapp), price: String(price), days: String(days) } });
+      location.hash = "#/done";
+    } catch(ex){
+      const m = String(ex.message||"");
+      const map = { bad_name:"اكتب اسم صحيح.", bad_bio:"النبذة قصيرة أو طويلة زيادة.", bad_whatsapp:"رقم الواتساب مش صحيح.", bad_title:"عنوان الخدمة غير مناسب.", bad_description:"وصف الخدمة غير مناسب.", bad_price:"السعر غير مناسب.", bad_days:"مدة التسليم غير مناسبة.", bad_cat:"اختار قسم.", image_too_big:"الصورة كبيرة، جرّب صورة أصغر." };
+      showErr(map[m] || "حصلت مشكلة وإحنا بننشر. جرّب تاني.");
+      btn.disabled = false; btn.textContent = "انشر الخدمة";
+    }
+    function showErr(msg){ err.textContent = msg; err.style.display = "block"; err.scrollIntoView({behavior:"smooth",block:"center"}); }
+  });
+}
+
+function donePage(){
+  setTitle("تم النشر");
+  app.innerHTML = `<div class="wrap" style="max-width:640px;padding:40px 16px"><div class="panel" style="text-align:center">
+    <div style="font-size:44px">✅</div>
+    <h1 style="font-size:22px;margin:8px 0 10px">وصلتنا خدمتك</h1>
+    <p style="color:var(--muted);font-size:14.5px">الخدمة تحت المراجعة، وهتظهر في الموقع بعد الموافقة.</p>
+    <a class="btn btn-primary" href="#/" style="margin-top:10px">رجوع للرئيسية</a>
+  </div></div>`;
+}
+
+function howPage(){
+  setTitle("إزاي بتشتغل");
+  app.innerHTML = `<div class="wrap" style="max-width:760px;padding:26px 16px">
+    <h1 style="font-size:24px;margin:0 0 14px">إزاي بتشتغل؟</h1>
+    <div class="panel">
+      <h4 style="color:var(--ink);font-size:16px">للعميل</h4>
+      <ol style="padding-inline-start:20px;line-height:2;font-size:15px">
+        <li>دوّر على الخدمة اللي محتاجها من البحث أو الأقسام.</li>
+        <li>افتح صفحة الخدمة وشوف السعر ومدة التسليم والتفاصيل.</li>
+        <li>اضغط «اطلب على واتساب» وكلّم صاحب الخدمة، واتفقوا على التفاصيل.</li>
+      </ol>
+      <h4 style="color:var(--ink);font-size:16px;margin-top:18px">للبائع</h4>
+      <ol style="padding-inline-start:20px;line-height:2;font-size:15px">
+        <li>سجّل بياناتك ورقم واتسابك من صفحة «ابقى بائع».</li>
+        <li>انشر خدمتك بالسعر والمدة وصورة.</li>
+        <li>الإدارة بتراجع الخدمة قبل النشر، وبعدها العملاء يكلّموك مباشرة.</li>
+      </ol>
+      <div class="notice" style="margin-top:16px">الموقع مش بياخد عمولة ومش بيمسك فلوس. أي اتفاق أو دفع بيتم بينك وبين صاحب الخدمة على واتساب.</div>
+    </div>
+  </div>`;
+}
+
+function notFoundHTML(){
+  return `<div class="wrap" style="padding:60px 16px;text-align:center"><div style="font-size:40px">🔍</div>
+    <h1 style="font-size:22px">الصفحة مش موجودة</h1>
+    <p style="color:var(--muted)">يمكن اللينك قديم أو الخدمة اتشالت.</p>
+    <a class="btn btn-primary" href="#/">الرئيسية</a></div>`;
+}
+
+/* -------------------------------- admin ------------------------------- */
+function adminLogin(msg){
+  setTitle("لوحة الإدارة");
+  app.innerHTML = `<div class="wrap" style="max-width:440px;padding:44px 16px"><div class="panel">
+    <h1 style="font-size:20px;margin:0 0 14px">لوحة الإدارة</h1>
+    ${msg ? `<div class="bad">${esc(msg)}</div>` : ""}
+    <form id="lf"><div class="field"><label for="p">كلمة المرور</label><input id="p" type="password" required autofocus></div>
+    <button class="btn btn-primary" style="width:100%">دخول</button></form>
+  </div></div>`;
+  document.getElementById("lf").addEventListener("submit", (e)=>{
+    e.preventDefault();
+    const v = document.getElementById("p").value;
+    sessionStorage.setItem("adm", v);
+    location.hash = "#/admin";
+  });
+}
+
+async function adminDash(pass){
+  setTitle("لوحة الإدارة");
+  app.innerHTML = `<div class="wrap" style="padding:40px 16px;text-align:center;color:var(--muted)">جاري تحميل الخدمات…</div>`;
+  let data;
+  try { data = await rpc("admin_list", { pass }); }
+  catch(e){ sessionStorage.removeItem("adm"); adminLogin("كلمة المرور غلط."); return; }
+  const row = (s, pending) => `<div class="adminrow">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+      <div><div class="t">${esc(s.title)}</div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:2px">${catOf(s.cat).icon} ${esc(catOf(s.cat).name)} · ${money(s.price)} · ${esc(daysLabel(s.days))}</div></div>
+      <span class="tag ${pending?"pending":""}">${pending?"بانتظار المراجعة":"منشورة"}</span>
+    </div>
+    <div style="font-size:13px;color:var(--muted)">البائع: <b style="color:var(--ink)">${esc(s.seller_name)}</b> · واتساب: <span dir="ltr">${esc(s.whatsapp)}</span></div>
+    <div style="font-size:13.5px;color:#334155;max-height:90px;overflow:auto">${esc((s.description||"").slice(0,400))}</div>
+    <div class="actions">
+      ${pending ? `<button class="btn btn-primary btn-sm" data-approve="${s.id}">موافقة ونشر</button>` : `<a class="btn btn-ghost btn-sm" href="#/s/${s.id}" target="_blank">شوف الصفحة</a>`}
+      <button class="btn btn-ghost btn-sm" style="color:#b91c1c;border-color:#fecaca" data-del="${s.id}">حذف</button>
+    </div></div>`;
+  app.innerHTML = `<div class="wrap" style="padding:24px 16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h1 style="font-size:22px;margin:0">لوحة الإدارة</h1>
+      <button class="btn btn-ghost btn-sm" id="lo">خروج</button>
+    </div>
+    <div style="display:flex;gap:10px;margin:16px 0;flex-wrap:wrap">
+      <div class="panel" style="padding:12px 16px"><b style="font-size:20px">${num(data.counts.approved)}</b><div style="font-size:12.5px;color:var(--muted)">خدمة منشورة</div></div>
+      <div class="panel" style="padding:12px 16px"><b style="font-size:20px">${num(data.counts.pending)}</b><div style="font-size:12.5px;color:var(--muted)">بانتظار المراجعة</div></div>
+      <div class="panel" style="padding:12px 16px"><b style="font-size:20px">${num(data.counts.sellers)}</b><div style="font-size:12.5px;color:var(--muted)">بائع</div></div>
+    </div>
+    <h2 style="font-size:17px;margin:22px 0 10px">بانتظار المراجعة</h2>
+    ${data.pending.length ? data.pending.map(s=>row(s,true)).join("") : `<div class="empty">مفيش خدمات بانتظار المراجعة.</div>`}
+    <h2 style="font-size:17px;margin:26px 0 10px">الخدمات المنشورة</h2>
+    ${data.approved.length ? data.approved.map(s=>row(s,false)).join("") : `<div class="empty">مفيش خدمات منشورة لسه.</div>`}
+  </div>`;
+
+  document.getElementById("lo").addEventListener("click", ()=>{ sessionStorage.removeItem("adm"); location.hash = "#/"; });
+  app.querySelectorAll("[data-approve]").forEach(b=>b.addEventListener("click", async ()=>{
+    b.disabled = true; b.textContent = "…";
+    try { await rpc("admin_approve", { pass, sid: Number(b.dataset.approve) }); await adminDash(pass); }
+    catch(e){ b.disabled = false; b.textContent = "موافقة ونشر"; alert("مش قادر أوافق. جرّب تاني."); }
+  }));
+  app.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click", async ()=>{
+    if (!confirm("متأكد من حذف الخدمة؟")) return;
+    b.disabled = true;
+    try { await rpc("admin_delete", { pass, sid: Number(b.dataset.del) }); await adminDash(pass); }
+    catch(e){ b.disabled = false; alert("مش قادر أحذف. جرّب تاني."); }
+  }));
+}
+
+/* -------------------------------- router ------------------------------ */
+async function route(){
+  const raw = location.hash.replace(/^#/, "") || "/";
+  const [pathPart, queryPart] = raw.split("?");
+  const params = new URLSearchParams(queryPart || "");
+  const path = pathPart.replace(/\/+$/,"") || "/";
+  window.scrollTo(0,0);
+  if (path === "/") return homePage();
+  if (path === "/search") return searchPage(params);
+  if (path === "/how") return howPage();
+  if (path === "/join") return joinPage();
+  if (path === "/done") return donePage();
+  if (path === "/admin") {
+    const pass = sessionStorage.getItem("adm");
+    return pass ? adminDash(pass) : adminLogin();
+  }
+  let m = path.match(/^\/c\/([a-z]+)$/);
+  if (m) return searchPage(new URLSearchParams("cat=" + m[1]));
+  m = path.match(/^\/s\/(\d+)$/);
+  if (m) return servicePage(m[1]);
+  m = path.match(/^\/u\/(\d+)$/);
+  if (m) return sellerPage(m[1]);
+  setTitle("مش موجودة");
+  app.innerHTML = notFoundHTML();
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
