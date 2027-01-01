@@ -55,21 +55,24 @@ section.block{padding:34px 0}
 .sec-head h2{font-size:20px;margin:0;font-weight:800}
 .sec-head a{font-size:13.5px;color:var(--brand);font-weight:700}
 .cats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;transition:.15s}
-.cat:hover{border-color:#c7dedb;box-shadow:var(--shadow)}
-.cat .ic{font-size:18px}
-.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.cat{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#e2f1ef;aspect-ratio:16/11;transition:.15s;display:block}
+.cat img{width:100%;height:100%;object-fit:cover;display:block}
+.cat .lbl{position:absolute;inset:auto 0 0 0;padding:16px 10px 8px;font-size:12.5px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(6,32,30,.88));line-height:1.4}
+.cat:hover{box-shadow:var(--shadow);border-color:#9fcdc7}
+.cat.on{outline:2px solid var(--brand);outline-offset:1px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.18s}
 .card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(15,23,42,.10)}
 .card .thumb{aspect-ratio:16/10;background:linear-gradient(135deg,#e2f1ef,#f1f5f9);position:relative;overflow:hidden}
 .card .thumb img{width:100%;height:100%;object-fit:cover}
 .card .thumb .ph{width:100%;height:100%;display:grid;place-items:center;font-size:34px;opacity:.55}
-.card .body{padding:13px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h3{margin:0;font-size:15px;line-height:1.55;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:44px}
+.card .body{padding:10px 10px 11px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:13px;line-height:1.5;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:39px}
 .card .meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
-.price{font-weight:800;color:var(--brand-dark);font-size:15px}
-.delivery{font-size:12px;color:var(--muted);background:#f1f5f9;padding:3px 8px;border-radius:8px}
-.seller{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:9px}
+.price{font-weight:800;color:var(--brand-dark);font-size:13px}
+.delivery{font-size:10.5px;color:var(--muted);background:#f1f5f9;padding:2px 6px;border-radius:7px;white-space:nowrap}
+.seller{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:7px}
+.seller .catlbl{display:none}
 .avatar{width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand-dark);display:grid;place-items:center;font-size:12px;font-weight:800;overflow:hidden;flex:0 0 auto}
 .avatar img{width:100%;height:100%;object-fit:cover}
 .avatar.lg{width:64px;height:64px;font-size:24px}
@@ -111,8 +114,15 @@ footer.site a{color:var(--brand);font-weight:600}
 .skel{height:200px;border-radius:var(--radius);background:linear-gradient(90deg,#eef1f5,#f7f8fa,#eef1f5);background-size:200% 100%;animation:sk 1.2s infinite}
 @keyframes sk{0%{background-position:100% 0}100%{background-position:-100% 0}}
 @media(min-width:640px){
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .cats{grid-template-columns:repeat(4,1fr)}
+  .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .cats{grid-template-columns:repeat(4,1fr);gap:12px}
+  .cat .lbl{font-size:14px;padding:20px 12px 10px}
+  .card .body{padding:13px 14px 14px;gap:8px}
+  .card h3{font-size:15px;min-height:44px}
+  .price{font-size:15px}
+  .delivery{font-size:12px;padding:3px 8px}
+  .seller{font-size:12.5px;gap:7px}
+  .seller .catlbl{display:inline}
   .row2{grid-template-columns:1fr 1fr}
   .hero h1{font-size:38px}
   .svc{grid-template-columns:1.6fr 1fr;align-items:start}
@@ -151,6 +161,7 @@ footer.site a{color:var(--brand);font-weight:600}
 /* ------------------------------- config ------------------------------- */
 const SB_URL = "https://hjtxnbgwhtenpdmxuriu.supabase.co";
 const SB_KEY = "sb_publishable_ht1cW23WLsvEfbgVU0lqmg_05SaZUy2";
+const IMG_BASE = SB_URL + "/storage/v1/object/public/img/";
 const CATS = [
   { slug:"upload", name:"رفع المنتجات", icon:"📦" },
   { slug:"images", name:"تصميم وتحسين صور", icon:"🖼️" },
@@ -229,7 +240,7 @@ function card(s){
     <div class="body">
       <h3>${esc(s.title)}</h3>
       <div class="meta"><span class="price">${money(s.price)}</span><span class="delivery">${esc(daysLabel(s.days))}</span></div>
-      <div class="seller">${av}<span>${esc(sellerName)}</span><span style="margin-inline-start:auto">${c.icon} ${esc(c.name)}</span></div>
+      <div class="seller">${av}<span>${esc(sellerName)}</span><span class="catlbl" style="margin-inline-start:auto">${esc(c.name)}</span></div>
     </div>
   </a>`;
 }
@@ -248,7 +259,7 @@ async function homePage(){
     </div></div>
     <section class="block"><div class="wrap">
       <div class="sec-head"><h2>الأقسام</h2><a href="#/search">كل الخدمات</a></div>
-      <div class="cats">${CATS.map(c=>`<a class="cat" href="#/c/${c.slug}"><span class="ic">${c.icon}</span><span>${esc(c.name)}</span></a>`).join("")}</div>
+      <div class="cats">${CATS.map(c=>`<a class="cat" href="#/c/${c.slug}"><img src="${IMG_BASE}${c.slug}.jpg" alt="${esc(c.name)}" loading="lazy"><span class="lbl">${esc(c.name)}</span></a>`).join("")}</div>
     </div></section>
     <section class="block" style="padding-top:0"><div class="wrap">
       <div class="sec-head"><h2>أحدث الخدمات</h2><a href="#/search">شوف الكل</a></div>
@@ -279,7 +290,7 @@ async function searchPage(params){
     </div>
     <section class="block"><div class="wrap">
       <div class="sec-head"><h2>${head}</h2><span id="cnt" style="font-size:13px;color:var(--muted)"></span></div>
-      <div class="cats" style="margin-bottom:20px">${CATS.map(c=>`<a class="cat" style="${c.slug===cat?'border-color:var(--brand);background:var(--brand-soft)':''}" href="#/c/${c.slug}"><span class="ic">${c.icon}</span><span>${esc(c.name)}</span></a>`).join("")}</div>
+      <div class="cats" style="margin-bottom:20px">${CATS.map(c=>`<a class="cat${c.slug===cat?' on':''}" href="#/c/${c.slug}"><img src="${IMG_BASE}${c.slug}.jpg" alt="${esc(c.name)}" loading="lazy"><span class="lbl">${esc(c.name)}</span></a>`).join("")}</div>
       <div id="res"><div class="grid"><div class="skel"></div><div class="skel"></div></div></div>
     </div></section>`;
   document.getElementById("sf").addEventListener("submit",(e)=>{
