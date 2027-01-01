@@ -128,7 +128,7 @@ footer.site a{color:var(--brand);font-weight:600}
     <div class="spacer"></div>
     <a class="navlink" href="#/">الرئيسية</a>
     <a class="navlink" href="#/search">الخدمات</a>
-    <a class="btn btn-primary btn-sm" href="#/join">ابقى بائع</a>
+    <a class="btn btn-primary btn-sm" href="#/join">قدم خدمتك</a>
   </div>
 </header>
 <main id="app"></main>
@@ -141,7 +141,7 @@ footer.site a{color:var(--brand);font-weight:600}
     <div style="display:flex;gap:18px;flex-wrap:wrap">
       <a href="#/">الرئيسية</a>
       <a href="#/search">كل الخدمات</a>
-      <a href="#/join">ابقى بائع</a>
+      <a href="#/join">قدم خدمتك</a>
       <a href="#/how">إزاي بتشتغل؟</a>
       <a href="#/admin">لوحة الإدارة</a>
     </div>
@@ -370,10 +370,10 @@ async function sellerPage(id){
 }
 
 function joinPage(){
-  setTitle("ابقى بائع");
+  setTitle("قدم خدمتك");
   app.innerHTML = `<div class="wrap" style="padding:22px 0 10px;max-width:760px">
-    <h1 style="font-size:24px;margin:0 0 8px">ابقى بائع على خدماتي</h1>
-    <p style="color:var(--muted);margin:0 0 18px;font-size:14.5px">التسجيل مجاني ومفيش عمولة. سجّل بياناتك، انشر خدمتك، ولما توافق الإدارة تظهر في الموقع والعملاء يكلّموك على واتساب.</p>
+    <h1 style="font-size:24px;margin:0 0 8px">قدم خدمتك على خدماتي</h1>
+    <p style="color:var(--muted);margin:0 0 18px;font-size:14.5px">التسجيل مجاني ومفيش عمولة. سجّل بياناتك، واعرض خدمتك (الخدمة هي الشغل اللي هتعمله للعميل — مش منتج بتبيعه)، ولما توافق الإدارة تظهر في الموقع والعملاء يكلّموك على واتساب.</p>
     <div id="err" class="bad" style="display:none"></div>
     <form id="f" class="panel" novalidate>
       <h4 style="color:var(--ink);font-size:16px">بياناتك</h4>
@@ -386,9 +386,9 @@ function joinPage(){
         <label class="imgpick" for="photo"><span id="photoTxt">اضغط لاختيار صورة</span><img id="photoPrev" style="display:none" alt=""></label>
         <input id="photo" type="file" accept="image/*" style="display:none">
       </div>
-      <h4 style="color:var(--ink);font-size:16px;margin-top:24px">خدمتك</h4>
-      <div class="field"><label for="title">عنوان الخدمة <span class="hint">(10–90 حرف)</span></label><input id="title" type="text" maxlength="90" placeholder="مثال: رفع 50 منتج على متجرك بالصور والأوصاف"></div>
-      <div class="field"><label for="description">وصف الخدمة <span class="hint">(30–2000 حرف)</span></label><textarea id="description" maxlength="2000" placeholder="اكتب بالتفصيل هتعمل إيه، وإيه اللي هيوصلك"></textarea></div>
+      <h4 style="color:var(--ink);font-size:16px;margin-top:24px">الخدمة اللي هتعرضها</h4>
+      <div class="field"><label for="title">عنوان الخدمة <span class="hint">(10–90 حرف) — اكتبها بصيغة خدمة، مثال: «خدمة رفع 50 منتج على متجرك»</span></label><input id="title" type="text" maxlength="90" placeholder="مثال: خدمة رفع 50 منتج على متجرك بالصور والأوصاف"></div>
+      <div class="field"><label for="description">وصف الخدمة <span class="hint">(30–2000 حرف)</span></label><textarea id="description" maxlength="2000" placeholder="اكتب الخدمة بالتفصيل: هتعمل إيه، وإيه اللي هيوصلك، ومدة التسليم"></textarea></div>
       <div class="row2">
         <div class="field"><label for="price">السعر بالجنيه</label><input id="price" type="number" min="50" max="100000" step="10" placeholder="500" dir="ltr"></div>
         <div class="field"><label for="days">مدة التسليم بالأيام</label><input id="days" type="number" min="1" max="30" placeholder="2" dir="ltr"></div>
@@ -487,7 +487,7 @@ function howPage(){
       </ol>
       <h4 style="color:var(--ink);font-size:16px;margin-top:18px">للبائع</h4>
       <ol style="padding-inline-start:20px;line-height:2;font-size:15px">
-        <li>سجّل بياناتك ورقم واتسابك من صفحة «ابقى بائع».</li>
+        <li>سجّل بياناتك ورقم واتسابك من صفحة «قدم خدمتك».</li>
         <li>انشر خدمتك بالسعر والمدة وصورة.</li>
         <li>الإدارة بتراجع الخدمة قبل النشر، وبعدها العملاء يكلّموك مباشرة.</li>
       </ol>
@@ -526,7 +526,7 @@ async function adminDash(pass){
   app.innerHTML = `<div class="wrap" style="padding:40px 16px;text-align:center;color:var(--muted)">جاري تحميل الخدمات…</div>`;
   let data;
   try { data = await rpc("admin_list", { pass }); }
-  catch(e){ sessionStorage.removeItem("adm"); adminLogin("كلمة المرور غلط."); return; }
+  catch(e){ sessionStorage.removeItem("adm"); adminLogin("مش قادر أدخل: " + (e && e.message ? e.message : "خطأ غير معروف")); return; }
   const row = (s, pending) => `<div class="adminrow">
     <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
       <div><div class="t">${esc(s.title)}</div>
