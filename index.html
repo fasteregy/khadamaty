@@ -169,16 +169,26 @@ const catOf = (s) => CATS.find(c=>c.slug===s) || {slug:"other",name:"خدمات 
 const daysLabel = (d) => d===1 ? "التسليم في يوم" : d===2 ? "التسليم في يومين" : (d<=10 ? `التسليم في ${d} أيام` : `التسليم في ${d} يوم`);
 const waLink = (phone, text) => `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 
-async function api(path, opts={}) {
-  const res = await fetch(SB_URL + "/rest/v1/" + path, {
+async function api(path, opts={}, attempt=1) {
+  let res;
+  try {
+    res = await fetch(SB_URL + "/rest/v1/" + path, {
     ...opts,
     headers: {
-      "apikey": SB_KEY,
-      "Authorization": "Bearer " + SB_KEY,
-      "Content-Type": "application/json",
-      ...(opts.headers||{}),
-    },
-  });
+        "apikey": SB_KEY,
+        "Authorization": "Bearer " + SB_KEY,
+        "Content-Type": "application/json",
+        ...(opts.headers||{}),
+      },
+    });
+  } catch (netErr) {
+    if (attempt < 2) { await new Promise(r=>setTimeout(r,700)); return api(path, opts, attempt+1); }
+    throw netErr;
+  }
+  if (!res.ok && res.status >= 500 && attempt < 2) {
+    await new Promise(r=>setTimeout(r,700));
+    return api(path, opts, attempt+1);
+  }
   const text = await res.text();
   let data = null;
   try { data = text ? JSON.parse(text) : null; } catch(e) { data = text; }
