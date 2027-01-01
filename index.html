@@ -567,10 +567,17 @@ async function adminDash(pass){
     catch(e){ b.disabled = false; b.textContent = "موافقة ونشر"; alert("مش قادر أوافق. جرّب تاني."); }
   }));
   app.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click", async ()=>{
-    if (!confirm("متأكد من حذف الخدمة؟")) return;
-    b.disabled = true;
+    if (!b.dataset.armed){
+      b.dataset.armed = "1";
+      b.textContent = "اضغط تاني للتأكيد";
+      b.style.borderColor = "#fecaca";
+      setTimeout(()=>{ if (b.isConnected && b.dataset.armed){ delete b.dataset.armed; b.textContent = "حذف"; b.style.borderColor = "#fecaca"; } }, 4000);
+      return;
+    }
+    delete b.dataset.armed;
+    b.disabled = true; b.textContent = "جاري الحذف…";
     try { await rpc("admin_delete", { pass, sid: Number(b.dataset.del) }); await adminDash(pass); }
-    catch(e){ b.disabled = false; alert("مش قادر أحذف. جرّب تاني."); }
+    catch(e){ b.disabled = false; b.textContent = "حذف"; alert("مش قادر أحذف. جرّب تاني."); }
   }));
 }
 
