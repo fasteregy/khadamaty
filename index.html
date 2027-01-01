@@ -164,6 +164,10 @@ const CATS = [
 
 /* ------------------------------- helpers ------------------------------ */
 const app = document.getElementById("app");
+const store = (() => {
+  try { sessionStorage.setItem("_t","1"); sessionStorage.removeItem("_t"); return sessionStorage; }
+  catch (e) { const m = {}; return { getItem:(k)=> (k in m ? m[k] : null), setItem:(k,v)=>{ m[k]=String(v); }, removeItem:(k)=>{ delete m[k]; } }; }
+})();
 const esc = (s) => String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 const num = (n) => Number(n||0).toLocaleString("en-US");
 const money = (n) => num(n) + " ج.م";
@@ -516,7 +520,7 @@ function adminLogin(msg){
     e.preventDefault();
     const v = document.getElementById("p").value.trim();
     if (!v) return;
-    sessionStorage.setItem("adm", v);
+    store.setItem("adm", v);
     adminDash(v);
   });
 }
@@ -526,7 +530,7 @@ async function adminDash(pass){
   app.innerHTML = `<div class="wrap" style="padding:40px 16px;text-align:center;color:var(--muted)">جاري تحميل الخدمات…</div>`;
   let data;
   try { data = await rpc("admin_list", { pass }); }
-  catch(e){ sessionStorage.removeItem("adm"); adminLogin("مش قادر أدخل: " + (e && e.message ? e.message : "خطأ غير معروف")); return; }
+  catch(e){ store.removeItem("adm"); adminLogin("مش قادر أدخل: " + (e && e.message ? e.message : "خطأ غير معروف")); return; }
   const row = (s, pending) => `<div class="adminrow">
     <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
       <div><div class="t">${esc(s.title)}</div>
@@ -556,7 +560,7 @@ async function adminDash(pass){
     ${data.approved.length ? data.approved.map(s=>row(s,false)).join("") : `<div class="empty">مفيش خدمات منشورة لسه.</div>`}
   </div>`;
 
-  document.getElementById("lo").addEventListener("click", ()=>{ sessionStorage.removeItem("adm"); location.hash = "#/"; });
+  document.getElementById("lo").addEventListener("click", ()=>{ store.removeItem("adm"); location.hash = "#/"; });
   app.querySelectorAll("[data-approve]").forEach(b=>b.addEventListener("click", async ()=>{
     b.disabled = true; b.textContent = "…";
     try { await rpc("admin_approve", { pass, sid: Number(b.dataset.approve) }); await adminDash(pass); }
@@ -583,7 +587,7 @@ async function route(){
   if (path === "/join") return joinPage();
   if (path === "/done") return donePage();
   if (path === "/admin") {
-    const pass = sessionStorage.getItem("adm");
+    const pass = store.getItem("adm");
     return pass ? adminDash(pass) : adminLogin();
   }
   let m = path.match(/^\/c\/([a-z]+)$/);
