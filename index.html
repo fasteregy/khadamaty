@@ -749,6 +749,7 @@ async function authLanding(){
 
 /* -------------------------------- router ------------------------------ */
 async function route(){
+  if (AUTH_BUSY) return;
   if (/access_token=|error_description=|error=/.test(location.hash)) return;
   const raw = location.hash.replace(/^#/, "") || "/";
   const [pathPart, queryPart] = raw.split("?");
@@ -773,7 +774,8 @@ async function route(){
 window.addEventListener("hashchange", route);
 const AUTH_TYPE = (location.hash.match(/[#&?]type=([a-z_]+)/i) || [])[1] || "";
 const AUTH_RETURN = /access_token=|error_description=|[?&]code=/.test(location.hash + location.search);
-if (AUTH_RETURN) authLanding(); else route();
+let AUTH_BUSY = false;
+if (AUTH_RETURN) { AUTH_BUSY = true; Promise.resolve(authLanding()).finally(()=>{ AUTH_BUSY = false; }); } else route();
 </script>
 </body>
 </html>
