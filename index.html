@@ -663,6 +663,40 @@ function adminSetPassword(msg){
   });
 }
 
+function adminChangePassword(msg){
+  setTitle("تغيير كلمة المرور");
+  app.innerHTML = `<div class="wrap" style="max-width:440px;padding:44px 16px"><div class="panel">
+    <h1 style="font-size:20px;margin:0 0 6px">تغيير كلمة المرور</h1>
+    <p style="color:var(--muted);font-size:13.5px;margin:0 0 16px">اكتب كلمة مرور جديدة لحسابك. 8 حروف على الأقل.</p>
+    ${authMsg(msg)}
+    <form id="cf">
+      <div class="field"><label for="pw">كلمة المرور الجديدة</label><input id="pw" type="password" dir="ltr" autocomplete="new-password" required></div>
+      <div class="field"><label for="pw2">تأكيد كلمة المرور</label><input id="pw2" type="password" dir="ltr" autocomplete="new-password" required></div>
+      <button class="btn btn-primary" style="width:100%" id="cb">حفظ</button>
+    </form>
+    <div style="margin-top:14px"><button type="button" class="linkbtn" id="bk2">رجوع للوحة</button></div>
+  </div></div>`;
+  document.getElementById("bk2").addEventListener("click", ()=> adminDash());
+  document.getElementById("cf").addEventListener("submit", async (e)=>{
+    e.preventDefault();
+    const pw = document.getElementById("pw").value;
+    const pw2 = document.getElementById("pw2").value;
+    if (pw.length < 8) return adminChangePassword("كلمة المرور قصيرة، 8 حروف على الأقل.");
+    if (pw !== pw2) return adminChangePassword("كلمتين المرور مش زي بعض.");
+    const btn = document.getElementById("cb");
+    btn.disabled = true; btn.textContent = "…";
+    try {
+      const sb = await sbClient();
+      const { error } = await sb.auth.updateUser({ password: pw });
+      if (error) throw error;
+      await adminDash("اتغيرت كلمة المرور.");
+    } catch(err){
+      btn.disabled = false; btn.textContent = "حفظ";
+      adminChangePassword("مش قادر أحفظ كلمة المرور: " + String((err && err.message) || ""));
+    }
+  });
+}
+
 async function adminPage(){
   const s = await currentSession();
   if (!s) return adminLogin();
@@ -698,7 +732,10 @@ async function adminDash(msg){
   app.innerHTML = `<div class="wrap" style="padding:24px 16px">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
       <h1 style="font-size:22px;margin:0">لوحة الإدارة</h1>
-      <button class="btn btn-ghost btn-sm" id="lo">خروج</button>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost btn-sm" id="cp">تغيير كلمة المرور</button>
+        <button class="btn btn-ghost btn-sm" id="lo">خروج</button>
+      </div>
     </div>
     ${authMsg(msg, true)}
     <div style="font-size:13px;color:var(--muted);margin-top:4px">مسجّل دخول: <span dir="ltr">${esc((data.admin||""))}</span></div>
@@ -714,6 +751,7 @@ async function adminDash(msg){
   </div>`;
 
   document.getElementById("lo").addEventListener("click", signOut);
+  document.getElementById("cp").addEventListener("click", ()=> adminChangePassword());
   app.querySelectorAll("[data-approve]").forEach(b=>b.addEventListener("click", async ()=>{
     b.disabled = true; b.textContent = "…";
     try { await authRpc("admin_approve", { sid: Number(b.dataset.approve) }); await adminDash(); }
