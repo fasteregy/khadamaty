@@ -38,6 +38,7 @@ header.site{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);ba
 .btn-primary:hover{background:var(--brand-dark)}
 .btn-wa{background:var(--wa);color:#06331a;box-shadow:0 6px 16px rgba(37,211,102,.28)}
 .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--brand);cursor:pointer;text-decoration:underline}
 .btn-sm{padding:9px 14px;font-size:13.5px;border-radius:10px}
 .btn:disabled{opacity:.6;cursor:default}
 .btn{white-space:nowrap}
@@ -519,30 +520,168 @@ function notFoundHTML(){
     <a class="btn btn-primary" href="#/">الرئيسية</a></div>`;
 }
 
-/* -------------------------------- admin ------------------------------- */
+/* -------------------------------- auth -------------------------------- */
+/* الدخول عبر Supabase Auth: مفيش أي كلمة مرور في الكود. */
+let SB = null;
+let SESSION = null;
+async function sbClient(){
+  if (SB) return SB;
+  const mod = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+  SB = mod.createClient(SB_URL, SB_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "implicit", storageKey: "khadamaty-auth" }
+  });
+  return SB;
+}
+async function currentSession(){
+  try {
+    const sb = await sbClient();
+    const { data } = await sb.auth.getSession();
+    SESSION = (data && data.session) ? data.session : null;
+  } catch(e){ SESSION = null; }
+  return SESSION;
+}
+async function authRpc(fn, body){
+  const sb = await sbClient();
+  const s = await currentSession();
+  if (!s) throw new Error("unauthorized");
+  const { data, error } = await sb.rpc(fn, body || {});
+  if (error) throw error;
+  return data;
+}
+async function signOut(){
+  try { const sb = await sbClient(); await sb.auth.signOut(); } catch(e){}
+  SESSION = null;
+  location.hash = "#/";
+}
+function authMsg(msg, ok){
+  return msg ? `<div class="${ok ? "notice" : "bad"}">${esc(msg)}</div>` : "";
+}
+
 function adminLogin(msg){
   setTitle("لوحة الإدارة");
   app.innerHTML = `<div class="wrap" style="max-width:440px;padding:44px 16px"><div class="panel">
-    <h1 style="font-size:20px;margin:0 0 14px">لوحة الإدارة</h1>
-    ${msg ? `<div class="bad">${esc(msg)}</div>` : ""}
-    <form id="lf"><div class="field"><label for="p">كلمة المرور</label><input id="p" type="password" required autofocus></div>
-    <button class="btn btn-primary" style="width:100%">دخول</button></form>
+    <h1 style="font-size:20px;margin:0 0 6px">لوحة الإدارة</h1>
+    <p style="color:var(--muted);font-size:13.5px;margin:0 0 16px">الدخول لبريد الإدارة فقط.</p>
+    ${authMsg(msg)}
+    <form id="lf">
+      <div class="field"><label for="em">البريد الإلكتروني</label><input id="em" type="email" dir="ltr" autocomplete="username" required></div>
+      <div class="field"><label for="pw">كلمة المرور</label><input id="pw" type="password" dir="ltr" autocomplete="current-password" required></div>
+      <button class="btn btn-primary" style="width:100%" id="sb">دخول</button>
+    </form>
+    <div style="margin-top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <button type="button" class="linkbtn" id="fg">نسيت كلمة المرور؟</button>
+      <a href="#/" style="color:var(--muted)">رجوع للموقع</a>
+    </div>
   </div></div>`;
-  document.getElementById("lf").addEventListener("submit", (e)=>{
+  document.getElementById("fg").addEventListener("click", ()=> adminReset(document.getElementById("em").value.trim()));
+  document.getElementById("lf").addEventListener("submit", async (e)=>{
     e.preventDefault();
-    const v = document.getElementById("p").value.trim();
-    if (!v) return;
-    store.setItem("adm", v);
-    adminDash(v);
+    const em = document.getElementById("em").value.trim();
+    const pw = document.getElementById("pw").value;
+    const btn = document.getElementById("sb");
+    if (!em || !pw) return;
+    btn.disabled = true; btn.textContent = "…";
+    try {
+      const sb = await sbClient();
+      const { data, error } = await sb.auth.signInWithPassword({ email: em, password: pw });
+      if (error) throw error;
+      SESSION = data.session;
+      await adminDash();
+    } catch(err){
+      btn.disabled = false; btn.textContent = "دخول";
+      document.getElementById("pw").value = "";
+      const m = String((err && err.message) || "");
+      adminLogin(/invalid|credentials|password/i.test(m) ? "البريد أو كلمة المرور مش صح. جرّب تاني." : "مش قادر أدخل دلوقتي. جرّب تاني.");
+    }
   });
 }
 
-async function adminDash(pass){
+function adminReset(msg, ok, email){
+  setTitle("استعادة كلمة المرور");
+  app.innerHTML = `<div class="wrap" style="max-width:440px;padding:44px 16px"><div class="panel">
+    <h1 style="font-size:20px;margin:0 0 6px">استعادة كلمة المرور</h1>
+    <p style="color:var(--muted);font-size:13.5px;margin:0 0 16px">اكتب بريد الإدارة، وهنبعتلك لينك تحدّد منه كلمة مرور جديدة.</p>
+    ${authMsg(msg, ok)}
+    <form id="rf">
+      <div class="field"><label for="em">البريد الإلكتروني</label><input id="em" type="email" dir="ltr" autocomplete="username" value="${esc(email||"")}" required></div>
+      <button class="btn btn-primary" style="width:100%" id="rb">ابعت اللينك</button>
+    </form>
+    <div style="margin-top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <button type="button" class="linkbtn" id="bk">رجوع لتسجيل الدخول</button>
+      <a href="#/" style="color:var(--muted)">الموقع</a>
+    </div>
+  </div></div>`;
+  document.getElementById("bk").addEventListener("click", ()=> adminLogin());
+  document.getElementById("rf").addEventListener("submit", async (e)=>{
+    e.preventDefault();
+    const em = document.getElementById("em").value.trim();
+    const btn = document.getElementById("rb");
+    if (!em) return;
+    btn.disabled = true; btn.textContent = "…";
+    try {
+      const sb = await sbClient();
+      const { error } = await sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname });
+      if (error) throw error;
+      adminReset("لو البريد مسجل عندنا، هيوصلك لينك على بريدك. افتحه وحدّد كلمة المرور الجديدة.", true, em);
+    } catch(err){
+      btn.disabled = false; btn.textContent = "ابعت اللينك";
+      adminReset("مش قادر أبعت اللينك دلوقتي. جرّب تاني بعد شوية.", false, em);
+    }
+  });
+}
+
+function adminSetPassword(msg){
+  setTitle("كلمة مرور جديدة");
+  app.innerHTML = `<div class="wrap" style="max-width:440px;padding:44px 16px"><div class="panel">
+    <h1 style="font-size:20px;margin:0 0 6px">حدّد كلمة المرور</h1>
+    <p style="color:var(--muted);font-size:13.5px;margin:0 0 16px">اكتب كلمة مرور جديدة لحسابك. 8 حروف على الأقل.</p>
+    ${authMsg(msg)}
+    <form id="pf">
+      <div class="field"><label for="pw">كلمة المرور الجديدة</label><input id="pw" type="password" dir="ltr" autocomplete="new-password" required></div>
+      <div class="field"><label for="pw2">تأكيد كلمة المرور</label><input id="pw2" type="password" dir="ltr" autocomplete="new-password" required></div>
+      <button class="btn btn-primary" style="width:100%" id="pb">حفظ</button>
+    </form>
+  </div></div>`;
+  document.getElementById("pf").addEventListener("submit", async (e)=>{
+    e.preventDefault();
+    const pw = document.getElementById("pw").value;
+    const pw2 = document.getElementById("pw2").value;
+    if (pw.length < 8) return adminSetPassword("كلمة المرور قصيرة، 8 حروف على الأقل.");
+    if (pw !== pw2) return adminSetPassword("كلمتين المرور مش زي بعض.");
+    const btn = document.getElementById("pb");
+    btn.disabled = true; btn.textContent = "…";
+    try {
+      const sb = await sbClient();
+      const { error } = await sb.auth.updateUser({ password: pw });
+      if (error) throw error;
+      if (location.hash.indexOf("access_token") >= 0) history.replaceState(null, "", location.pathname + location.search + "#/admin");
+      await adminDash();
+    } catch(err){
+      btn.disabled = false; btn.textContent = "حفظ";
+      adminSetPassword("مش قادر أحفظ كلمة المرور: " + String((err && err.message) || ""));
+    }
+  });
+}
+
+async function adminPage(){
+  const s = await currentSession();
+  if (!s) return adminLogin();
+  return adminDash();
+}
+
+async function adminDash(msg){
   setTitle("لوحة الإدارة");
   app.innerHTML = `<div class="wrap" style="padding:40px 16px;text-align:center;color:var(--muted)">جاري تحميل الخدمات…</div>`;
   let data;
-  try { data = await rpc("admin_list", { pass }); }
-  catch(e){ store.removeItem("adm"); adminLogin("مش قادر أدخل: " + (e && e.message ? e.message : "خطأ غير معروف")); return; }
+  try { data = await authRpc("admin_list"); }
+  catch(e){
+    const m = String((e && e.message) || "خطأ غير معروف");
+    if (/unauthorized|jwt|not authenticated|session|token/i.test(m)) {
+      SESSION = null;
+      return adminLogin("الدخول انتهى. سجّل دخول تاني.");
+    }
+    return adminLogin("مش قادر أحمّل الخدمات: " + m);
+  }
   const row = (s, pending) => `<div class="adminrow">
     <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
       <div><div class="t">${esc(s.title)}</div>
@@ -561,6 +700,8 @@ async function adminDash(pass){
       <h1 style="font-size:22px;margin:0">لوحة الإدارة</h1>
       <button class="btn btn-ghost btn-sm" id="lo">خروج</button>
     </div>
+    ${authMsg(msg, true)}
+    <div style="font-size:13px;color:var(--muted);margin-top:4px">مسجّل دخول: <span dir="ltr">${esc((data.admin||""))}</span></div>
     <div style="display:flex;gap:10px;margin:16px 0;flex-wrap:wrap">
       <div class="panel" style="padding:12px 16px"><b style="font-size:20px">${num(data.counts.approved)}</b><div style="font-size:12.5px;color:var(--muted)">خدمة منشورة</div></div>
       <div class="panel" style="padding:12px 16px"><b style="font-size:20px">${num(data.counts.pending)}</b><div style="font-size:12.5px;color:var(--muted)">بانتظار المراجعة</div></div>
@@ -572,10 +713,10 @@ async function adminDash(pass){
     ${data.approved.length ? data.approved.map(s=>row(s,false)).join("") : `<div class="empty">مفيش خدمات منشورة لسه.</div>`}
   </div>`;
 
-  document.getElementById("lo").addEventListener("click", ()=>{ store.removeItem("adm"); location.hash = "#/"; });
+  document.getElementById("lo").addEventListener("click", signOut);
   app.querySelectorAll("[data-approve]").forEach(b=>b.addEventListener("click", async ()=>{
     b.disabled = true; b.textContent = "…";
-    try { await rpc("admin_approve", { pass, sid: Number(b.dataset.approve) }); await adminDash(pass); }
+    try { await authRpc("admin_approve", { sid: Number(b.dataset.approve) }); await adminDash(); }
     catch(e){ b.disabled = false; b.textContent = "موافقة ونشر"; alert("مش قادر أوافق. جرّب تاني."); }
   }));
   app.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click", async ()=>{
@@ -588,13 +729,27 @@ async function adminDash(pass){
     }
     delete b.dataset.armed;
     b.disabled = true; b.textContent = "جاري الحذف…";
-    try { await rpc("admin_delete", { pass, sid: Number(b.dataset.del) }); await adminDash(pass); }
+    try { await authRpc("admin_delete", { sid: Number(b.dataset.del) }); await adminDash(); }
     catch(e){ b.disabled = false; b.textContent = "حذف"; alert("مش قادر أحذف. جرّب تاني."); }
   }));
 }
 
+/* لينك الاستعادة/الدعوة بيرجع من Supabase بالتوكن في الهاش */
+async function authLanding(){
+  setTitle("لوحة الإدارة");
+  app.innerHTML = `<div class="wrap" style="padding:40px 16px;text-align:center;color:var(--muted)">جاري التحقق من اللينك…</div>`;
+  const type = AUTH_TYPE;
+  const hadError = /error_description=/.test(location.hash) || /error=/.test(location.hash);
+  const s = await currentSession();
+  if (hadError && !s) return adminReset("اللينك انتهت صلاحيته. اطلب لينك جديد من هنا.", false);
+  if (!s) return adminLogin(type === "recovery" || type === "invite" ? "اللينك مش صالح أو انتهت صلاحيته. اطلب لينك جديد." : "");
+  if (type === "recovery" || type === "invite") return adminSetPassword();
+  return adminDash();
+}
+
 /* -------------------------------- router ------------------------------ */
 async function route(){
+  if (/access_token=|error_description=|error=/.test(location.hash)) return;
   const raw = location.hash.replace(/^#/, "") || "/";
   const [pathPart, queryPart] = raw.split("?");
   const params = new URLSearchParams(queryPart || "");
@@ -605,10 +760,7 @@ async function route(){
   if (path === "/how") return howPage();
   if (path === "/join") return joinPage();
   if (path === "/done") return donePage();
-  if (path === "/admin") {
-    const pass = store.getItem("adm");
-    return pass ? adminDash(pass) : adminLogin();
-  }
+  if (path === "/admin") return adminPage();
   let m = path.match(/^\/c\/([a-z]+)$/);
   if (m) return searchPage(new URLSearchParams("cat=" + m[1]));
   m = path.match(/^\/s\/(\d+)$/);
@@ -619,7 +771,9 @@ async function route(){
   app.innerHTML = notFoundHTML();
 }
 window.addEventListener("hashchange", route);
-route();
+const AUTH_TYPE = (location.hash.match(/[#&?]type=([a-z_]+)/i) || [])[1] || "";
+const AUTH_RETURN = /access_token=|error_description=|[?&]code=/.test(location.hash + location.search);
+if (AUTH_RETURN) authLanding(); else route();
 </script>
 </body>
 </html>
