@@ -186,6 +186,8 @@ const money = (n) => num(n) + " ج.م";
 const catOf = (s) => CATS.find(c=>c.slug===s) || {slug:"other",name:"خدمات أخرى",icon:"🧰"};
 const daysLabel = (d) => d===1 ? "التسليم في يوم" : d===2 ? "التسليم في يومين" : (d<=10 ? `التسليم في ${d} أيام` : `التسليم في ${d} يوم`);
 const daysShort = (d) => d===1 ? "يوم" : d===2 ? "يومين" : (d<=10 ? `${d} أيام` : `${d} يوم`);
+const sDays = (s) => (s && s.days_text && String(s.days_text).trim()) ? String(s.days_text).trim() : daysShort(s && s.days);
+const sDaysLong = (s) => (s && s.days_text && String(s.days_text).trim()) ? String(s.days_text).trim() : daysLabel(s && s.days);
 const waLink = (phone, text) => `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 
 async function api(path, opts={}, attempt=1) {
@@ -241,7 +243,7 @@ function card(s){
     <div class="thumb">${img}</div>
     <div class="body">
       <h3>${esc(s.title)}</h3>
-      <div class="meta"><span class="price">${money(s.price)}</span><span class="delivery">${esc(daysShort(s.days))}</span></div>
+      <div class="meta"><span class="price">${money(s.price)}</span><span class="delivery">${esc(sDays(s))}</span></div>
       <div class="seller">${av}<span>${esc(sellerName)}</span><span class="catlbl" style="margin-inline-start:auto">${esc(c.name)}</span></div>
     </div>
   </a>`;
@@ -341,7 +343,7 @@ async function servicePage(id){
       <div class="side">
         <div class="panel pricebox">
           <div class="big">${money(s.price)}</div>
-          <div class="row"><span>مدة التسليم</span><b>${esc(daysLabel(s.days))}</b></div>
+          <div class="row"><span>مدة التسليم</span><b>${esc(sDaysLong(s))}</b></div>
           <div class="row"><span>القسم</span><b>${c.icon} ${esc(c.name)}</b></div>
           <a class="btn btn-wa" href="${waLink(seller.whatsapp, msg)}" target="_blank" rel="noopener">💬 اطلب على واتساب</a>
           <div class="notice">الطلب والدفع بينك وبين صاحب الخدمة على واتساب. الموقع مش بياخد عمولة ومش بيتدخل في الفلوس.</div>
@@ -702,6 +704,84 @@ function adminChangePassword(msg){
   });
 }
 
+function adminAddService(msg){
+  setTitle("إضافة خدمة");
+  app.innerHTML = `<div class="wrap" style="max-width:640px;padding:24px 16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px">
+      <h1 style="font-size:20px;margin:0">إضافة خدمة</h1>
+      <button class="btn btn-ghost btn-sm" id="bk">رجوع</button>
+    </div>
+    ${authMsg(msg)}
+    <form id="af" class="panel">
+      <div class="field"><label for="t">اسم الخدمة</label><input id="t" type="text" maxlength="120" placeholder="مثال: رفع 100 منتج على متجرك بالصور والأوصاف" required></div>
+      <div class="field"><label for="d">الوصف</label><textarea id="d" maxlength="3000" placeholder="اكتب الخدمة بالتفصيل: هتعمل إيه، وإيه اللي هيوصلك" style="min-height:120px"></textarea></div>
+      <div class="row2">
+        <div class="field"><label for="pr">السعر بالجنيه</label><input id="pr" type="number" min="1" step="10" placeholder="500" dir="ltr"></div>
+        <div class="field"><label for="dy">مدة التسليم</label><input id="dy" type="text" maxlength="40" placeholder="مثال: في يومين"></div>
+      </div>
+      <div class="field"><label for="ct">القسم</label><select id="ct">${CATS.map(c=>`<option value="${c.slug}"${c.slug==="other"?" selected":""}>${esc(c.name)}</option>`).join("")}</select></div>
+      <div class="field"><label>صورة الخدمة</label>
+        <label class="imgpick" for="img"><span id="imgTxt">اضغط لاختيار صورة من الموبايل</span><img id="imgPrev" style="display:none" alt=""></label>
+        <input id="img" type="file" accept="image/*" style="display:none">
+      </div>
+      <button class="btn btn-primary" type="submit" style="width:100%" id="save">حفظ ونشر</button>
+      <div class="formnote">الخدمة هتظهر على الموقع فورًا بعد الحفظ.</div>
+    </form>
+  </div>`;
+
+  let imageData = null;
+  const inp = document.getElementById("img"), prev = document.getElementById("imgPrev"), txt = document.getElementById("imgTxt");
+  inp.addEventListener("change", ()=>{
+    if (!inp.files[0]) return;
+    const img = new Image(), fr = new FileReader();
+    fr.onload = () => { img.onload = () => {
+      const sc = Math.min(1, 1000 / Math.max(img.width, img.height));
+      const cv = document.createElement("canvas");
+      cv.width = Math.round(img.width*sc); cv.height = Math.round(img.height*sc);
+      cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+      imageData = cv.toDataURL("image/jpeg", 0.82);
+      prev.src = imageData; prev.style.display = "block";
+      txt.textContent = "تم اختيار الصورة — اضغط للتغيير";
+    }; img.src = fr.result; };
+    fr.readAsDataURL(inp.files[0]);
+  });
+
+  document.getElementById("bk").addEventListener("click", ()=> adminDash());
+  document.getElementById("af").addEventListener("submit", async (e)=>{
+    e.preventDefault();
+    const title = document.getElementById("t").value.trim();
+    const description = document.getElementById("d").value.trim();
+    const price = document.getElementById("pr").value.trim();
+    const days_text = document.getElementById("dy").value.trim();
+    const cat = document.getElementById("ct").value;
+    if (title.length < 5) return adminAddService("اكتب اسم الخدمة (5 حروف على الأقل).");
+    if (description.length < 10) return adminAddService("اكتب وصف للخدمة (10 حروف على الأقل).");
+    const pr = parseInt(price,10);
+    if (!(pr >= 1)) return adminAddService("اكتب سعر صحيح بالجنيه.");
+    if (!days_text) return adminAddService("اكتب مدة التسليم، مثال: في يومين.");
+    const btn = document.getElementById("save");
+    btn.disabled = true; btn.textContent = "جاري الحفظ…";
+    try {
+      let image = "";
+      if (imageData) {
+        const sb = await sbClient();
+        const blob = await (await fetch(imageData)).blob();
+        const path = "svc/" + Date.now() + "-" + Math.random().toString(36).slice(2,8) + ".jpg";
+        const up = await sb.storage.from("img").upload(path, blob, { contentType:"image/jpeg", upsert:false });
+        if (up.error) throw up.error;
+        image = sb.storage.from("img").getPublicUrl(path).data.publicUrl;
+      }
+      await authRpc("admin_add_service", { p: { title, description, price: String(pr), days_text, cat, image } });
+      await adminDash("اتضافت الخدمة وظهرت على الموقع.");
+    } catch(err){
+      btn.disabled = false; btn.textContent = "حفظ ونشر";
+      const m = String((err && err.message) || "");
+      const map = { bad_title:"اسم الخدمة غير مناسب.", bad_description:"الوصف قصير زيادة.", bad_price:"السعر غير مناسب.", bad_days:"مدة التسليم غير مناسبة.", unauthorized:"الدخول انتهى. سجّل دخول تاني." };
+      adminAddService(map[m] || ("مش قادر أحفظ الخدمة: " + m));
+    }
+  });
+}
+
 async function adminPage(){
   const s = await currentSession();
   if (!s) return adminLogin();
@@ -724,7 +804,7 @@ async function adminDash(msg){
   const row = (s, pending) => `<div class="adminrow">
     <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
       <div><div class="t">${esc(s.title)}</div>
-      <div style="font-size:12.5px;color:var(--muted);margin-top:2px">${catOf(s.cat).icon} ${esc(catOf(s.cat).name)} · ${money(s.price)} · ${esc(daysLabel(s.days))}</div></div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:2px">${catOf(s.cat).icon} ${esc(catOf(s.cat).name)} · ${money(s.price)} · ${esc(sDaysLong(s))}</div></div>
       <span class="tag ${pending?"pending":""}">${pending?"بانتظار المراجعة":"منشورة"}</span>
     </div>
     <div style="font-size:13px;color:var(--muted)">البائع: <b style="color:var(--ink)">${esc(s.seller_name)}</b> · واتساب: <span dir="ltr">${esc(s.whatsapp)}</span></div>
@@ -738,6 +818,7 @@ async function adminDash(msg){
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:nowrap">
       <h1 style="font-size:20px;margin:0;white-space:nowrap">لوحة الإدارة</h1>
       <div style="display:flex;gap:6px;flex-shrink:0">
+        <button class="btn btn-primary btn-sm" id="add" style="white-space:nowrap">+ إضافة خدمة</button>
         <button class="btn btn-ghost btn-sm" id="cp" style="white-space:nowrap">🔑 كلمة المرور</button>
         <button class="btn btn-ghost btn-sm" id="lo" style="white-space:nowrap">خروج</button>
       </div>
@@ -757,6 +838,7 @@ async function adminDash(msg){
 
   document.getElementById("lo").addEventListener("click", signOut);
   document.getElementById("cp").addEventListener("click", ()=> adminChangePassword());
+  document.getElementById("add").addEventListener("click", ()=> adminAddService());
   app.querySelectorAll("[data-approve]").forEach(b=>b.addEventListener("click", async ()=>{
     b.disabled = true; b.textContent = "…";
     try { await authRpc("admin_approve", { sid: Number(b.dataset.approve) }); await adminDash(); }
