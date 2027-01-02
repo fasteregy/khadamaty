@@ -625,7 +625,12 @@ function adminReset(msg, ok, email){
       adminReset("لو البريد مسجل عندنا، هيوصلك لينك على بريدك. افتحه وحدّد كلمة المرور الجديدة.", true, em);
     } catch(err){
       btn.disabled = false; btn.textContent = "ابعت اللينك";
-      adminReset("مش قادر أبعت اللينك دلوقتي. جرّب تاني بعد شوية.", false, em);
+      const m = String((err && err.message) || "");
+      let msg = "مش قادر أبعت اللينك دلوقتي. جرّب تاني بعد شوية.";
+      const sec = m.match(/after (\d+) seconds?/i);
+      if (/rate limit/i.test(m)) msg = "بعتنا إيميلات كتير في وقت قصير، فالبريد مقفول مؤقتًا. جرّب تاني بعد ساعة تقريبًا.";
+      else if (sec) msg = "استنى " + sec[1] + " ثانية وجرّب تاني.";
+      adminReset(msg, false, em);
     }
   });
 }
