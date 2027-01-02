@@ -730,11 +730,11 @@ async function adminDash(msg){
     </div></div>`;
   const sellerCount = new Set([...data.pending, ...data.approved].map(s => s.seller_name)).size;
   app.innerHTML = `<div class="wrap" style="padding:24px 16px">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-      <h1 style="font-size:22px;margin:0">لوحة الإدارة</h1>
-      <div style="display:flex;gap:8px">
-        <button class="btn btn-ghost btn-sm" id="cp">تغيير كلمة المرور</button>
-        <button class="btn btn-ghost btn-sm" id="lo">خروج</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:nowrap">
+      <h1 style="font-size:20px;margin:0;white-space:nowrap">لوحة الإدارة</h1>
+      <div style="display:flex;gap:6px;flex-shrink:0">
+        <button class="btn btn-ghost btn-sm" id="cp" style="white-space:nowrap">🔑 كلمة المرور</button>
+        <button class="btn btn-ghost btn-sm" id="lo" style="white-space:nowrap">خروج</button>
       </div>
     </div>
     ${authMsg(msg, true)}
